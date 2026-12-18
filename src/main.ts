@@ -810,28 +810,14 @@ weightModal.addEventListener('click', (e) => {
   if (e.target === weightModal) closeWeightModal();
 });
 
-async function loadPreset(presetId: string, opts?: { jumpToEnd?: boolean; keepAlgo?: boolean }): Promise<void> {
+function loadPreset(presetId: string, opts?: { jumpToEnd?: boolean; keepAlgo?: boolean }): void {
   const preset = PRESETS.find((p) => p.id === presetId);
   if (!preset) return;
   state.presetId = presetId;
   presetSelect.value = presetId;
   setPlaying(false);
 
-  if (preset.samplePath) {
-    try {
-      const resp = await fetch(preset.samplePath);
-      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-      const text = await resp.text();
-      const parsed = parseGraphText(text);
-      state.graph = parsed.graph;
-      showToast(`Loaded legacy NETSIM sample (${parsed.graph.nodes.length} nodes, ${parsed.graph.edges.length} edges)`);
-    } catch (err) {
-      showToast(`Failed to load sample: ${err instanceof Error ? err.message : String(err)}`);
-      return;
-    }
-  } else if (preset.build) {
-    state.graph = preset.build();
-  }
+  state.graph = preset.build();
 
   if (!opts?.keepAlgo && preset.recommendedAlgo) {
     state.algoId = preset.recommendedAlgo as AlgoId;
@@ -840,6 +826,9 @@ async function loadPreset(presetId: string, opts?: { jumpToEnd?: boolean; keepAl
   state.stepIndex = 0;
   recompute(Boolean(opts?.jumpToEnd));
   requestAnimationFrame(() => fitCamera());
+  if (presetId.startsWith('netsim-')) {
+    showToast(`Loaded ${preset.label} (${state.graph.nodes.length} nodes, ${state.graph.edges.length} edges)`);
+  }
 }
 
 // Attach interactive pointer controllers to both canvases

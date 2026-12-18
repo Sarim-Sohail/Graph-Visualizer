@@ -5,7 +5,7 @@ import { parseGraphText, serializeGraphJson } from '../netsimParser';
 
 describe('parseGraphText', () => {
   it('parses the legacy NETSIM input10.txt dataset accurately', () => {
-    const raw = readFileSync(resolve(process.cwd(), 'public/samples/input10.txt'), 'utf-8');
+    const raw = readFileSync(resolve(process.cwd(), 'samples/input10.txt'), 'utf-8');
     const result = parseGraphText(raw);
 
     expect(result.format).toBe('netsim');
@@ -44,7 +44,7 @@ describe('parseGraphText', () => {
   });
 
   it('round-trips JSON graph exports cleanly', () => {
-    const raw = readFileSync(resolve(process.cwd(), 'public/samples/input10.txt'), 'utf-8');
+    const raw = readFileSync(resolve(process.cwd(), 'samples/input10.txt'), 'utf-8');
     const original = parseGraphText(raw).graph;
     const json = serializeGraphJson(original);
     const reparsed = parseGraphText(json);
@@ -53,6 +53,16 @@ describe('parseGraphText', () => {
     expect(reparsed.graph.nodes).toHaveLength(original.nodes.length);
     expect(reparsed.graph.edges).toHaveLength(original.edges.length);
     expect(reparsed.graph.sourceId).toBe(original.sourceId);
+  });
+
+  it('parses all 10 legacy NETSIM benchmark files (input10..input100) without error', () => {
+    for (const size of [10, 20, 30, 40, 50, 60, 70, 80, 90, 100]) {
+      const raw = readFileSync(resolve(process.cwd(), `samples/input${size}.txt`), 'utf-8');
+      const result = parseGraphText(raw);
+      expect(result.format).toBe('netsim');
+      expect(result.graph.nodes).toHaveLength(size);
+      expect(result.graph.edges.length).toBeGreaterThan(0);
+    }
   });
 
   it('throws on empty input', () => {

@@ -1,12 +1,15 @@
 import { Graph, GraphEdge, GraphNode, makeEdgeId, roundedCoordWeight } from './types';
+import { parseGraphText } from './netsimParser';
+import input10Raw from '../../samples/input10.txt?raw';
+import input20Raw from '../../samples/input20.txt?raw';
+import input50Raw from '../../samples/input50.txt?raw';
 
 export interface PresetDescriptor {
   id: string;
   label: string;
   description: string;
   recommendedAlgo?: string;
-  samplePath?: string;
-  build?: () => Graph;
+  build: () => Graph;
 }
 
 function addUndirectedEdge(
@@ -478,22 +481,22 @@ export const PRESETS: PresetDescriptor[] = [
   {
     id: 'netsim-10',
     label: 'NETSIM input10.txt',
-    description: 'Original 10-node coursework benchmark loaded directly in the browser.',
+    description: 'Original 10-node coursework benchmark parsed directly in the browser.',
     recommendedAlgo: 'dijkstra',
-    samplePath: './samples/input10.txt',
+    build: () => parseGraphText(input10Raw).graph,
   },
   {
     id: 'netsim-20',
     label: 'NETSIM input20.txt',
     description: 'Original 20-node coursework benchmark.',
     recommendedAlgo: 'kruskal',
-    samplePath: './samples/input20.txt',
+    build: () => parseGraphText(input20Raw).graph,
   },
   {
     id: 'netsim-50',
     label: 'NETSIM input50.txt',
     description: 'Original 50-node coursework benchmark.',
     recommendedAlgo: 'boruvka',
-    samplePath: './samples/input50.txt',
+    build: () => parseGraphText(input50Raw).graph,
   },
 ];

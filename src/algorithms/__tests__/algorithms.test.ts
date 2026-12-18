@@ -97,7 +97,7 @@ describe('Minimum Spanning Tree algorithms', () => {
   });
 
   it('Kruskal, Prim, and Boruvka agree on legacy NETSIM input10.txt', () => {
-    const raw = readFileSync(resolve(process.cwd(), 'public/samples/input10.txt'), 'utf-8');
+    const raw = readFileSync(resolve(process.cwd(), 'samples/input10.txt'), 'utf-8');
     const graph = parseGraphText(raw).graph;
 
     const kruskal = runAlgorithm('kruskal', graph);

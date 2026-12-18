@@ -16,7 +16,7 @@ This originally started as a university algorithms assignment that only worked w
 - **Race Mode**: run any two algorithms side by side on the exact same graph (for example, Dijkstra vs. A\* on a grid with an obstacle, or Kruskal vs. Prim on a weighted mesh) and compare visited nodes, relaxations, comparisons, and final cost live.
 - **Time-travel playback**: pause, step forward or back, adjust speed (`0.5x` to `8x`), or drag the timeline scrubber to any point in the trace while inspecting the live heap, queue, stack, distance table, or Floyd-Warshall matrix.
 - **Interactive canvas editor**: click to add nodes, drag between nodes to create edges, click any edge to edit its weight (including negative values), drag nodes around live, pan/zoom, toggle directed vs. undirected mode, or right-click to delete.
-- **Built-in presets & file import**: includes curated presets (City Grid, Regional Mesh, Negative Weights, Negative Cycle Trap, Clustered Communities), a random planar-ish generator, JSON export/import, simple `u v weight` edge lists, and full browser-side parsing for the original `NETSIM` `.txt` files stored in `public/samples/`.
+- **Built-in presets & file import**: includes curated presets (City Grid, Regional Mesh, Negative Weights, Negative Cycle Trap, Clustered Communities), a random planar-ish generator, JSON export/import, simple `u v weight` edge lists, and full browser-side parsing for the original `NETSIM` `.txt` files stored in `samples/`.
 
 | Kruskal MST | Clustering Coefficient |
 | :---: | :---: |
@@ -39,30 +39,6 @@ Type-check and build a static production bundle:
 
 ```bash
 npm run build
-```
-
-## Project structure
-
-```text
-src/
-├── algorithms/
-│   ├── heap.ts               # Deterministic binary min-heap
-│   ├── unionFind.ts          # Disjoint-set union (path compression + union by rank)
-│   ├── shortestPath.ts       # A*, Dijkstra, Bellman-Ford, Floyd-Warshall, BFS, DFS
-│   ├── mst.ts                # Kruskal, Prim, Boruvka
-│   ├── clustering.ts         # Local & global clustering coefficient
-│   └── __tests__/            # Vitest suite checking parity & edge cases
-├── graph/
-│   ├── types.ts              # Graph, step snapshot, and result types
-│   ├── netsimParser.ts       # Browser-side NETSIM .txt, edge-list, and JSON parser
-│   ├── presets.ts            # Built-in presets and random graph generator
-│   └── __tests__/            # Parser unit tests against public/samples/input10.txt
-├── canvas/
-│   ├── renderer.ts           # HiDPI Canvas renderer with pan/zoom and overlays
-│   └── controller.ts         # Mouse/wheel editor interactions
-├── main.ts                   # UI state, Race Mode, Inspector, playback controls
-└── styles.css                # Material Design 3 light/dark layout styles
-public/samples/               # Original input10.txt .. input100.txt NETSIM benchmarks
 ```
 
 ## Keyboard shortcuts
