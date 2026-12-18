@@ -23,11 +23,11 @@ export interface RenderOptions {
   compact?: boolean;
 }
 
-export const NODE_RADIUS = 19;
+export const NODE_RADIUS = 18;
 
 interface ThemePalette {
   bg: string;
-  gridDot: string;
+  gridLine: string;
   edgeBase: string;
   edgeHover: string;
   edgeActive: string;
@@ -35,19 +35,14 @@ interface ThemePalette {
   edgeFrontier: string;
   edgeRejected: string;
   edgeNeg: string;
-  pillBg: string;
-  pillBorder: string;
-  pillText: string;
-  pillActiveBg: string;
-  pillActiveText: string;
-  pillAcceptedBg: string;
-  pillAcceptedText: string;
-  pillNegBg: string;
-  pillNegText: string;
+  labelHalo: string;
+  labelText: string;
+  labelActiveText: string;
+  labelAcceptedText: string;
+  labelNegText: string;
   nodeFill: string;
   nodeStroke: string;
   nodeText: string;
-  nodeShadow: string;
   nodeVisitedFill: string;
   nodeVisitedStroke: string;
   nodeVisitedText: string;
@@ -66,138 +61,116 @@ interface ThemePalette {
   sourceBadge: string;
   targetBadge: string;
   badgeText: string;
-  badgeRing: string;
-  metricBg: string;
-  metricBorder: string;
   metricText: string;
-  metricPathBg: string;
   metricPathText: string;
   triangleFill: string;
   triangleActiveFill: string;
 }
 
-const LIGHT_PALETTE: ThemePalette = {
-  bg: '#f8f9fa',
-  gridDot: '#dadce0',
-  edgeBase: '#bdc1c6',
-  edgeHover: '#5f6368',
-  edgeActive: '#1a73e8',
-  edgeAccepted: '#188038',
-  edgeFrontier: '#e37400',
-  edgeRejected: '#d93025',
-  edgeNeg: '#e06666',
-  pillBg: '#ffffff',
-  pillBorder: '#dadce0',
-  pillText: '#3c4043',
-  pillActiveBg: '#d3e3fd',
-  pillActiveText: '#041e49',
-  pillAcceptedBg: '#e6f4ea',
-  pillAcceptedText: '#0d652d',
-  pillNegBg: '#fce8e6',
-  pillNegText: '#a50e0e',
-  nodeFill: '#ffffff',
-  nodeStroke: '#80868b',
-  nodeText: '#202124',
-  nodeShadow: 'rgba(60, 64, 67, 0.16)',
-  nodeVisitedFill: '#e8f0fe',
-  nodeVisitedStroke: '#1a73e8',
-  nodeVisitedText: '#174ea6',
-  nodeFrontierFill: '#fef7e0',
-  nodeFrontierStroke: '#e37400',
-  nodeFrontierText: '#b06000',
-  nodeActiveFill: '#1a73e8',
-  nodeActiveStroke: '#1557b0',
-  nodeActiveText: '#ffffff',
-  nodePathFill: '#e6f4ea',
-  nodePathStroke: '#188038',
-  nodePathText: '#0d652d',
-  nodeDangerFill: '#fce8e6',
-  nodeDangerStroke: '#d93025',
-  nodeDangerText: '#a50e0e',
-  sourceBadge: '#1a73e8',
-  targetBadge: '#7627bb',
-  badgeText: '#ffffff',
-  badgeRing: '#ffffff',
-  metricBg: '#ffffff',
-  metricBorder: '#dadce0',
-  metricText: '#5f6368',
-  metricPathBg: '#e6f4ea',
-  metricPathText: '#0d652d',
-  triangleFill: 'rgba(24, 128, 56, 0.08)',
-  triangleActiveFill: 'rgba(227, 116, 0, 0.14)',
-};
-
 const DARK_PALETTE: ThemePalette = {
-  bg: '#131314',
-  gridDot: '#2d2f31',
-  edgeBase: '#444746',
-  edgeHover: '#9aa0a6',
-  edgeActive: '#8ab4f8',
-  edgeAccepted: '#81c995',
-  edgeFrontier: '#fdd663',
-  edgeRejected: '#f28b82',
-  edgeNeg: '#ee675c',
-  pillBg: '#1e1f20',
-  pillBorder: '#3c4043',
-  pillText: '#e3e3e3',
-  pillActiveBg: '#0842a0',
-  pillActiveText: '#d3e3fd',
-  pillAcceptedBg: '#0f5223',
-  pillAcceptedText: '#c4eed0',
-  pillNegBg: '#601410',
-  pillNegText: '#f9dedc',
-  nodeFill: '#1e1f20',
-  nodeStroke: '#5f6368',
-  nodeText: '#e3e3e3',
-  nodeShadow: 'rgba(0, 0, 0, 0.4)',
-  nodeVisitedFill: '#1b2c47',
-  nodeVisitedStroke: '#8ab4f8',
-  nodeVisitedText: '#d3e3fd',
-  nodeFrontierFill: '#3b2d0c',
-  nodeFrontierStroke: '#fdd663',
-  nodeFrontierText: '#fde293',
-  nodeActiveFill: '#8ab4f8',
-  nodeActiveStroke: '#d3e3fd',
-  nodeActiveText: '#062e6f',
-  nodePathFill: '#123a22',
-  nodePathStroke: '#81c995',
-  nodePathText: '#c4eed0',
-  nodeDangerFill: '#4c1816',
-  nodeDangerStroke: '#f28b82',
-  nodeDangerText: '#f9dedc',
-  sourceBadge: '#8ab4f8',
-  targetBadge: '#c58af9',
-  badgeText: '#131314',
-  badgeRing: '#131314',
-  metricBg: '#1e1f20',
-  metricBorder: '#3c4043',
-  metricText: '#c4c7c5',
-  metricPathBg: '#0f5223',
-  metricPathText: '#c4eed0',
-  triangleFill: 'rgba(129, 201, 149, 0.1)',
-  triangleActiveFill: 'rgba(253, 214, 99, 0.16)',
+  bg: '#141416',
+  gridLine: 'rgba(255, 255, 255, 0.032)',
+  edgeBase: '#33333b',
+  edgeHover: '#8a8a96',
+  edgeActive: '#e8833a',
+  edgeAccepted: '#52c49b',
+  edgeFrontier: '#e8b339',
+  edgeRejected: '#e06c75',
+  edgeNeg: '#c85b64',
+  labelHalo: '#141416',
+  labelText: '#8f8f9b',
+  labelActiveText: '#f4a261',
+  labelAcceptedText: '#75d4b0',
+  labelNegText: '#e6838b',
+  nodeFill: '#1c1c20',
+  nodeStroke: '#464650',
+  nodeText: '#e4e4e8',
+  nodeVisitedFill: '#1a2533',
+  nodeVisitedStroke: '#6fa8dc',
+  nodeVisitedText: '#d4e6f7',
+  nodeFrontierFill: '#292214',
+  nodeFrontierStroke: '#e8b339',
+  nodeFrontierText: '#fae09e',
+  nodeActiveFill: '#e8833a',
+  nodeActiveStroke: '#f4a261',
+  nodeActiveText: '#141416',
+  nodePathFill: '#152a22',
+  nodePathStroke: '#52c49b',
+  nodePathText: '#ccf0e2',
+  nodeDangerFill: '#2f171a',
+  nodeDangerStroke: '#e06c75',
+  nodeDangerText: '#f7c6ca',
+  sourceBadge: '#6fa8dc',
+  targetBadge: '#b392f0',
+  badgeText: '#141416',
+  metricText: '#8f8f9b',
+  metricPathText: '#75d4b0',
+  triangleFill: 'rgba(82, 196, 155, 0.08)',
+  triangleActiveFill: 'rgba(232, 131, 58, 0.14)',
 };
 
-const COMPONENT_PALETTE_LIGHT = [
-  '#1a73e8',
-  '#188038',
-  '#e37400',
-  '#7627bb',
-  '#007b83',
-  '#3949ab',
-  '#8e24aa',
-  '#0277bd',
-];
+const LIGHT_PALETTE: ThemePalette = {
+  bg: '#f6f5f2',
+  gridLine: 'rgba(28, 28, 30, 0.045)',
+  edgeBase: '#cfccc5',
+  edgeHover: '#66666e',
+  edgeActive: '#d45d1a',
+  edgeAccepted: '#1b8a5a',
+  edgeFrontier: '#c98412',
+  edgeRejected: '#c93b3b',
+  edgeNeg: '#cf5a5a',
+  labelHalo: '#f6f5f2',
+  labelText: '#66666e',
+  labelActiveText: '#c04f10',
+  labelAcceptedText: '#136e46',
+  labelNegText: '#b52f2f',
+  nodeFill: '#ffffff',
+  nodeStroke: '#a6a39c',
+  nodeText: '#1c1c1e',
+  nodeVisitedFill: '#e6eff8',
+  nodeVisitedStroke: '#2563a6',
+  nodeVisitedText: '#184475',
+  nodeFrontierFill: '#fdf3dc',
+  nodeFrontierStroke: '#c98412',
+  nodeFrontierText: '#875405',
+  nodeActiveFill: '#d45d1a',
+  nodeActiveStroke: '#b54a0f',
+  nodeActiveText: '#ffffff',
+  nodePathFill: '#e3f4ec',
+  nodePathStroke: '#1b8a5a',
+  nodePathText: '#115e3d',
+  nodeDangerFill: '#fae5e5',
+  nodeDangerStroke: '#c93b3b',
+  nodeDangerText: '#8f2424',
+  sourceBadge: '#2563a6',
+  targetBadge: '#6f42c1',
+  badgeText: '#ffffff',
+  metricText: '#66666e',
+  metricPathText: '#136e46',
+  triangleFill: 'rgba(27, 138, 90, 0.08)',
+  triangleActiveFill: 'rgba(212, 93, 26, 0.12)',
+};
 
 const COMPONENT_PALETTE_DARK = [
-  '#8ab4f8',
-  '#81c995',
-  '#fdd663',
-  '#c58af9',
-  '#78d9ec',
-  '#9fa8da',
-  '#ce93d8',
-  '#81d4fa',
+  '#6fa8dc',
+  '#52c49b',
+  '#e8b339',
+  '#b392f0',
+  '#56b6c2',
+  '#e8833a',
+  '#8fa8e8',
+  '#c690d6',
+];
+
+const COMPONENT_PALETTE_LIGHT = [
+  '#2563a6',
+  '#1b8a5a',
+  '#c98412',
+  '#6f42c1',
+  '#1a7f8a',
+  '#d45d1a',
+  '#3f51b5',
+  '#8e44ad',
 ];
 
 function fmtWeight(w: number): string {
@@ -216,22 +189,22 @@ function heatColor(
   const clamped = Math.max(0, Math.min(1, t));
   if (clamped === 0) {
     return dark
-      ? { fill: '#1e1f20', stroke: '#5f6368', text: '#c4c7c5' }
-      : { fill: '#ffffff', stroke: '#9aa0a6', text: '#5f6368' };
+      ? { fill: '#1c1c20', stroke: '#464650', text: '#8f8f9b' }
+      : { fill: '#ffffff', stroke: '#b5b2aa', text: '#66666e' };
   }
   if (clamped < 0.5) {
     return dark
-      ? { fill: '#133a3d', stroke: '#4dd0e1', text: '#e0f7fa' }
-      : { fill: '#e4f7fb', stroke: '#007b83', text: '#004d54' };
+      ? { fill: '#1a2832', stroke: '#56b6c2', text: '#d6f2f5' }
+      : { fill: '#e4f3f5', stroke: '#1a7f8a', text: '#10535b' };
   }
   if (clamped < 0.85) {
     return dark
-      ? { fill: '#123a22', stroke: '#81c995', text: '#c4eed0' }
-      : { fill: '#e6f4ea', stroke: '#188038', text: '#0d652d' };
+      ? { fill: '#152a22', stroke: '#52c49b', text: '#ccf0e2' }
+      : { fill: '#e3f4ec', stroke: '#1b8a5a', text: '#115e3d' };
   }
   return dark
-    ? { fill: '#5c3c00', stroke: '#fdd663', text: '#fde293' }
-    : { fill: '#fef7e0', stroke: '#e37400', text: '#b06000' };
+    ? { fill: '#302114', stroke: '#e8833a', text: '#fbd6b8' }
+    : { fill: '#fcece1', stroke: '#d45d1a', text: '#8c3a0d' };
 }
 
 export function fitGraphToViewport(
@@ -257,7 +230,7 @@ export function fitGraphToViewport(
   const spanY = Math.max(maxY - minY, 120);
   const availW = Math.max(width - padding * 2, 100);
   const availH = Math.max(height - padding * 2, 100);
-  const scale = Math.min(1.35, Math.max(0.32, Math.min(availW / spanX, availH / spanY)));
+  const scale = Math.min(1.32, Math.max(0.32, Math.min(availW / spanX, availH / spanY)));
   const cx = (minX + maxX) / 2;
   const cy = (minY + maxY) / 2;
   return {
@@ -285,7 +258,7 @@ export function renderGraphCanvas(
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
 
-  const isDark = opts.theme === 'dark';
+  const isDark = opts.theme !== 'light';
   const pal = isDark ? DARK_PALETTE : LIGHT_PALETTE;
   const compPalette = isDark ? COMPONENT_PALETTE_DARK : COMPONENT_PALETTE_LIGHT;
 
@@ -302,22 +275,28 @@ export function renderGraphCanvas(
   ctx.save();
   ctx.scale(dpr, dpr);
 
-  // Clean Material surface canvas background
+  // Matte drafting surface
   ctx.fillStyle = pal.bg;
   ctx.fillRect(0, 0, width, height);
 
-  // Subtle architectural dot grid
+  // Ultra-fine CAD drafting grid (hairlines instead of generic dots)
   const { camera } = opts;
-  const gridSpacing = 28 * camera.scale;
-  if (gridSpacing >= 12) {
-    ctx.fillStyle = pal.gridDot;
-    const offsetX = ((camera.tx % gridSpacing) + gridSpacing) % gridSpacing;
-    const offsetY = ((camera.ty % gridSpacing) + gridSpacing) % gridSpacing;
-    for (let x = offsetX; x < width; x += gridSpacing) {
-      for (let y = offsetY; y < height; y += gridSpacing) {
-        ctx.fillRect(x - 0.75, y - 0.75, 1.5, 1.5);
-      }
+  const gridSpacing = 40 * camera.scale;
+  if (gridSpacing >= 16) {
+    ctx.strokeStyle = pal.gridLine;
+    ctx.lineWidth = 1;
+    const ox = ((camera.tx % gridSpacing) + gridSpacing) % gridSpacing;
+    const oy = ((camera.ty % gridSpacing) + gridSpacing) % gridSpacing;
+    ctx.beginPath();
+    for (let x = ox; x < width; x += gridSpacing) {
+      ctx.moveTo(Math.round(x) + 0.5, 0);
+      ctx.lineTo(Math.round(x) + 0.5, height);
     }
+    for (let y = oy; y < height; y += gridSpacing) {
+      ctx.moveTo(0, Math.round(y) + 0.5);
+      ctx.lineTo(width, Math.round(y) + 0.5);
+    }
+    ctx.stroke();
   }
 
   ctx.translate(camera.tx, camera.ty);
@@ -386,28 +365,28 @@ export function renderGraphCanvas(
     const hasReverse = graph.directed && directedPairs.has(`${e.to}->${e.from}`);
 
     let stroke = pal.edgeBase;
-    let lineWidth = 1.75;
+    let lineWidth = 1.5;
     let dashed = false;
 
     if (isRejected) {
       stroke = pal.edgeRejected;
-      lineWidth = step?.negativeCycleDetected ? 3.2 : 1.75;
+      lineWidth = step?.negativeCycleDetected ? 2.8 : 1.5;
       dashed = true;
     } else if (isActive) {
       stroke = pal.edgeActive;
-      lineWidth = 3.4;
+      lineWidth = 3.0;
     } else if (isAccepted) {
       stroke = pal.edgeAccepted;
-      lineWidth = 3.2;
+      lineWidth = 2.8;
     } else if (isFrontier) {
       stroke = pal.edgeFrontier;
-      lineWidth = 2.5;
+      lineWidth = 2.2;
     } else if (isHovered) {
       stroke = pal.edgeHover;
-      lineWidth = 2.6;
+      lineWidth = 2.2;
     } else if (e.weight < 0) {
       stroke = pal.edgeNeg;
-      lineWidth = 2.0;
+      lineWidth = 1.8;
     }
 
     const dx = b.x - a.x;
@@ -431,7 +410,7 @@ export function renderGraphCanvas(
     ctx.strokeStyle = stroke;
     ctx.lineWidth = lineWidth;
     ctx.lineCap = 'round';
-    if (dashed) ctx.setLineDash([6, 5]);
+    if (dashed) ctx.setLineDash([5, 5]);
     ctx.stroke();
 
     if (graph.directed) {
@@ -442,7 +421,7 @@ export function renderGraphCanvas(
       const ty = tangentY / tLen;
       const tipX = b.x - tx * (NODE_RADIUS + 4);
       const tipY = b.y - ty * (NODE_RADIUS + 4);
-      const headLen = 10;
+      const headLen = 9;
       const angle = Math.atan2(ty, tx);
 
       ctx.setLineDash([]);
@@ -462,6 +441,7 @@ export function renderGraphCanvas(
     }
     ctx.restore();
 
+    // Clean knock-out weight labels (no pill boxes around every weight!)
     const shouldLabelEdge =
       algoId !== 'bfs' &&
       algoId !== 'dfs' &&
@@ -473,41 +453,21 @@ export function renderGraphCanvas(
       const ly = curveOffset !== 0 ? (a.y + 2 * midY + b.y) / 4 : midY;
       const text = fmtWeight(e.weight);
       ctx.save();
-      ctx.font = '500 10.5px "Roboto Mono", ui-monospace, monospace';
-      const tw = ctx.measureText(text).width;
-      const pw = tw + 10;
-      const ph = 17;
-
-      ctx.fillStyle = isActive
-        ? pal.pillActiveBg
-        : isAccepted
-          ? pal.pillAcceptedBg
-          : e.weight < 0
-            ? pal.pillNegBg
-            : pal.pillBg;
-      ctx.strokeStyle = isActive
-        ? pal.edgeActive
-        : isAccepted
-          ? pal.edgeAccepted
-          : isHovered
-            ? pal.edgeHover
-            : e.weight < 0
-              ? pal.edgeRejected
-              : pal.pillBorder;
-      ctx.lineWidth = 1;
-      roundRect(ctx, lx - pw / 2, ly - ph / 2, pw, ph, 5);
-      ctx.fill();
-      ctx.stroke();
-
-      ctx.fillStyle = isActive
-        ? pal.pillActiveText
-        : isAccepted
-          ? pal.pillAcceptedText
-          : e.weight < 0
-            ? pal.pillNegText
-            : pal.pillText;
+      ctx.font = '500 10.5px "IBM Plex Mono", ui-monospace, monospace';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
+      ctx.lineJoin = 'round';
+      ctx.lineWidth = 4.5;
+      ctx.strokeStyle = pal.labelHalo;
+      ctx.strokeText(text, lx, ly + 0.5);
+
+      ctx.fillStyle = isActive
+        ? pal.labelActiveText
+        : isAccepted
+          ? pal.labelAcceptedText
+          : e.weight < 0
+            ? pal.labelNegText
+            : pal.labelText;
       ctx.fillText(text, lx, ly + 0.5);
       ctx.restore();
     }
@@ -522,14 +482,14 @@ export function renderGraphCanvas(
       ctx.moveTo(from.x, from.y);
       ctx.lineTo(opts.draftEdge.toX, opts.draftEdge.toY);
       ctx.strokeStyle = pal.edgeActive;
-      ctx.lineWidth = 2.2;
-      ctx.setLineDash([6, 5]);
+      ctx.lineWidth = 2;
+      ctx.setLineDash([5, 5]);
       ctx.stroke();
       ctx.restore();
     }
   }
 
-  // Draw nodes with clean Material elevation shadows (no neon glow)
+  // Draw nodes — flat, crisp drafting geometry
   for (const node of graph.nodes) {
     const isSource = meta.usesSource && graph.sourceId === node.id;
     const isTarget = meta.usesTarget && graph.targetId === node.id;
@@ -543,34 +503,34 @@ export function renderGraphCanvas(
     let fill = pal.nodeFill;
     let stroke = pal.nodeStroke;
     let textColor = pal.nodeText;
-    let strokeWidth = 1.8;
+    let strokeWidth = 1.6;
 
     if (algoId === 'clustering' && step?.clustering && node.id in step.clustering) {
       const heat = heatColor(step.clustering[node.id], isDark);
       fill = heat.fill;
       stroke = heat.stroke;
       textColor = heat.text;
-      strokeWidth = 2.2;
+      strokeWidth = 2.0;
     } else if (isPath) {
       fill = step?.negativeCycleDetected ? pal.nodeDangerFill : pal.nodePathFill;
       stroke = step?.negativeCycleDetected ? pal.nodeDangerStroke : pal.nodePathStroke;
       textColor = step?.negativeCycleDetected ? pal.nodeDangerText : pal.nodePathText;
-      strokeWidth = 2.6;
+      strokeWidth = 2.2;
     } else if (isActive) {
       fill = pal.nodeActiveFill;
       stroke = pal.nodeActiveStroke;
       textColor = pal.nodeActiveText;
-      strokeWidth = 2.6;
+      strokeWidth = 2.2;
     } else if (isVisited) {
       fill = pal.nodeVisitedFill;
       stroke = pal.nodeVisitedStroke;
       textColor = pal.nodeVisitedText;
-      strokeWidth = 2.0;
+      strokeWidth = 1.8;
     } else if (isFrontier) {
       fill = pal.nodeFrontierFill;
       stroke = pal.nodeFrontierStroke;
       textColor = pal.nodeFrontierText;
-      strokeWidth = 2.0;
+      strokeWidth = 1.8;
     }
 
     if (
@@ -584,61 +544,50 @@ export function renderGraphCanvas(
         fill = pal.nodePathFill;
         stroke = pal.nodePathStroke;
         textColor = pal.nodePathText;
-        strokeWidth = 2.4;
+        strokeWidth = 2.2;
       } else {
         const root = step.components[node.id];
         stroke = compPalette[Math.abs(root) % compPalette.length];
-        strokeWidth = 2.4;
+        strokeWidth = 2.2;
       }
     }
 
     if (isHovered || isSelected) {
       stroke = pal.edgeActive;
-      strokeWidth = 2.8;
+      strokeWidth = 2.4;
     }
 
     ctx.save();
-    // Subtle M3 elevation drop shadow
-    ctx.shadowColor = pal.nodeShadow;
-    ctx.shadowBlur = 4;
-    ctx.shadowOffsetY = 1.5;
-
     ctx.beginPath();
     ctx.arc(node.x, node.y, NODE_RADIUS, 0, Math.PI * 2);
     ctx.fillStyle = fill;
     ctx.fill();
-
-    // Crisp stroke without shadow blur
-    ctx.shadowColor = 'transparent';
     ctx.lineWidth = strokeWidth;
     ctx.strokeStyle = stroke;
     ctx.stroke();
 
     // Node label
     ctx.fillStyle = textColor;
-    ctx.font = '600 12px "Roboto Mono", ui-monospace, monospace';
+    ctx.font = '600 11.5px "IBM Plex Mono", ui-monospace, monospace';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText(node.label, node.x, node.y + 0.5);
 
-    // S / T corner badge
+    // S / T minimal corner marker
     if (isSource || isTarget) {
       const tag = isSource ? 'S' : 'T';
-      const bx = node.x + NODE_RADIUS * 0.72;
-      const by = node.y - NODE_RADIUS * 0.72;
+      const bx = node.x + NODE_RADIUS * 0.76;
+      const by = node.y - NODE_RADIUS * 0.76;
       ctx.beginPath();
-      ctx.arc(bx, by, 8.5, 0, Math.PI * 2);
+      ctx.arc(bx, by, 7.5, 0, Math.PI * 2);
       ctx.fillStyle = isSource ? pal.sourceBadge : pal.targetBadge;
       ctx.fill();
-      ctx.strokeStyle = pal.badgeRing;
-      ctx.lineWidth = 1.8;
-      ctx.stroke();
       ctx.fillStyle = pal.badgeText;
-      ctx.font = '700 9.5px "Roboto", sans-serif';
+      ctx.font = '600 9px "IBM Plex Mono", monospace';
       ctx.fillText(tag, bx, by + 0.5);
     }
 
-    // Distance / f-score / C(v) chip below node
+    // Bare knock-out metric caption below node (no box pill!)
     let badgeText: string | null = null;
     if (algoId === 'clustering' && step?.clustering && node.id in step.clustering) {
       badgeText = step.clustering[node.id].toFixed(2);
@@ -647,7 +596,7 @@ export function renderGraphCanvas(
       if (Number.isFinite(d)) {
         badgeText =
           algoId === 'astar' && step.fScores && Number.isFinite(step.fScores[node.id])
-            ? `${fmtMetric(d)} | f:${fmtMetric(step.fScores[node.id])}`
+            ? `${fmtMetric(d)}/${fmtMetric(step.fScores[node.id])}`
             : algoId === 'dfs'
               ? `#${d}`
               : fmtMetric(d);
@@ -655,46 +604,21 @@ export function renderGraphCanvas(
     }
 
     if (badgeText && (!opts.compact || isVisited || isPath || isActive)) {
-      ctx.font = '500 9.5px "Roboto Mono", ui-monospace, monospace';
-      const bw = ctx.measureText(badgeText).width + 8;
-      const bh = 15;
-      const bx = node.x - bw / 2;
+      ctx.font = '500 9.5px "IBM Plex Mono", ui-monospace, monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
       const by = node.y + NODE_RADIUS + 4;
-      ctx.fillStyle = isPath ? pal.metricPathBg : pal.metricBg;
-      ctx.strokeStyle = isPath ? pal.nodePathStroke : pal.metricBorder;
-      ctx.lineWidth = 1;
-      roundRect(ctx, bx, by, bw, bh, 4);
-      ctx.fill();
-      ctx.stroke();
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = pal.labelHalo;
+      ctx.strokeText(badgeText, node.x, by);
       ctx.fillStyle = isPath ? pal.metricPathText : pal.metricText;
-      ctx.fillText(badgeText, node.x, by + bh / 2 + 0.5);
+      ctx.fillText(badgeText, node.x, by);
     }
 
     ctx.restore();
   }
 
   ctx.restore();
-}
-
-function roundRect(
-  ctx: CanvasRenderingContext2D,
-  x: number,
-  y: number,
-  w: number,
-  h: number,
-  r: number,
-): void {
-  ctx.beginPath();
-  ctx.moveTo(x + r, y);
-  ctx.lineTo(x + w - r, y);
-  ctx.quadraticCurveTo(x + w, y, x + w, y + r);
-  ctx.lineTo(x + w, y + h - r);
-  ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
-  ctx.lineTo(x + r, y + h);
-  ctx.quadraticCurveTo(x, y + h, x, y + h - r);
-  ctx.lineTo(x, y + r);
-  ctx.quadraticCurveTo(x, y, x + r, y);
-  ctx.closePath();
 }
 
 export function hitTestNode(
